@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPosts } from "@/lib/blog";
+import { getSiteSettings } from "@/lib/prelaunch";
 
 const BASE = "https://www.ceramicsgallery.co.uk";
 
@@ -9,12 +10,15 @@ export const revalidate = 3600;
 // Real (non-demo) published potters, their live pieces, published courses and news posts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const db = createAdminClient();
+  const { prelaunch } = await getSiteSettings();
 
   const { data: potters } = await db
     .from("potters")
     .select("id, slug, updated_at")
     .eq("is_published", true)
     .eq("is_demo", false);
+  // Pre-launch: no potter, piece or course URLs until the site opens.
+  if (prelaunch) potters?.splice(0);
   const potterIds = (potters ?? []).map((p) => p.id);
   const slugById = new Map((potters ?? []).map((p) => [p.id, p.slug]));
 
@@ -34,11 +38,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: BASE, changeFrequency: "daily", priority: 1 },
-    { url: `${BASE}/shop`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/potters`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/courses`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE}/news`, changeFrequency: "weekly", priority: 0.7 },
+    ...(prelaunch ? [] : [
+      { url: `${BASE}/shop`, changeFrequency: "daily" as const, priority: 0.9 },
+      { url: `${BASE}/potters`, changeFrequency: "weekly" as const, priority: 0.8 },
+      { url: `${BASE}/courses`, changeFrequency: "daily" as const, priority: 0.8 },
+    ]),    { url: `${BASE}/news`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/exercises`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${BASE}/tech`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/signup`, changeFrequency: "monthly", priority: 0.4 },
     ...(potters ?? []).map((p) => ({ url: `${BASE}/${p.slug}`, lastModified: p.updated_at, changeFrequency: "weekly" as const, priority: 0.7 })),
     ...(pieces ?? []).map((p) => ({ url: `${BASE}/${slugById.get(p.potter_id)}/${p.slug}`, lastModified: p.updated_at, changeFrequency: "weekly" as const, priority: 0.6 })),

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { setPotterPublished, setPieceStatus, deleteOrphanAccount } from "@/app/actions/admin";
+import { setPrelaunch, setPotterPublished, setPieceStatus, deleteOrphanAccount } from "@/app/actions/admin";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 
 type Potter = {
@@ -45,6 +45,13 @@ export default async function AdminPage() {
   const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase());
   const orphans = users.filter((u) => !potterUserIds.has(u.id));
 
+  const [{ data: site }, { data: launchList }] = await Promise.all([
+    admin.from("site_settings").select("prelaunch, preview_code").eq("id", 1).maybeSingle(),
+    admin.from("launch_signups").select("email, created_at").order("created_at", { ascending: false }),
+  ]);
+  const prelaunch = !!site?.prelaunch;
+  const previewUrl = `https://www.ceramicsgallery.co.uk/?preview=${site?.preview_code ?? ""}`;
+
   const { count: pieceCount } = await admin.from("pieces").select("id", { count: "exact", head: true });
   const { count: liveCount } = await admin.from("pieces").select("id", { count: "exact", head: true }).eq("status", "live");
   const { count: enquiryCount } = await admin.from("contact_enquiries").select("id", { count: "exact", head: true });
@@ -61,6 +68,36 @@ export default async function AdminPage() {
   return (
     <div className="flex flex-col gap-10">
       <h1 className="font-display text-3xl font-semibold text-clay-900">Admin</h1>
+
+      <section className={`card p-5 flex flex-col gap-3 ${prelaunch ? "border-amber-300 bg-amber-50" : ""}`}>
+        <div className="flex flex-wrap items-center gap-4 justify-between">
+          <div>
+            <h2 className="font-display text-xl font-semibold">
+              Site mode: {prelaunch ? "Pre-launch (coming soon)" : "Live"}
+            </h2>
+            <p className="text-sm text-stone-600 mt-1">
+              {prelaunch
+                ? "Visitors see the coming-soon page. Shop, potters and courses are hidden and online sales are off. Potters can still sign up, build and preview their pages."
+                : "The full site is open to everyone."}
+            </p>
+          </div>
+          <form action={async () => { "use server"; await setPrelaunch(!prelaunch); }}>
+            <button className={prelaunch ? "btn-primary text-sm" : "btn-secondary text-sm"}>
+              {prelaunch ? "Launch the site" : "Switch to pre-launch"}
+            </button>
+          </form>
+        </div>
+        <p className="text-sm text-stone-600">
+          Preview link (unlocks the full site in any browser, sales stay off):{" "}
+          <code className="text-stone-900 break-all select-all">{previewUrl}</code>
+        </p>
+        <details className="text-sm text-stone-600">
+          <summary className="cursor-pointer">Launch list: {launchList?.length ?? 0} buyer emails</summary>
+          <ul className="mt-2 flex flex-col gap-1">
+            {(launchList ?? []).map((l) => <li key={l.email}>{l.email} · {fmtDate(l.created_at)}</li>)}
+          </ul>
+        </details>
+      </section>
 
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {stats.map((s) => (

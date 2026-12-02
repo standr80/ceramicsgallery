@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getLaunchState } from "@/lib/prelaunch";
 import { getPublishedCourses } from "@/lib/data/courses";
 import { CourseCard } from "@/components/course/CourseCard";
 import { FORMATS, LEVELS, TECHNIQUES } from "@/lib/courses/meta";
@@ -14,6 +16,7 @@ export const metadata = {
 interface Props { searchParams: Promise<{ technique?: string; level?: string; format?: string; q?: string }> }
 
 export default async function CoursesPage({ searchParams }: Props) {
+  if ((await getLaunchState()).locked) redirect("/");
   const sp = await searchParams;
   const filters = {
     technique: TECHNIQUES.some((t) => t.value === sp.technique) ? sp.technique : undefined,

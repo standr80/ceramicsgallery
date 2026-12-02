@@ -13,9 +13,11 @@ const LINKS = [
   { href: "/news", label: "News" },
   { href: "/merch", label: "Merch" },
   { href: "/exercises", label: "Exercises" },
+  { href: "/tech", label: "Potter's Tech" },
 ];
+const LOCKED_HIDDEN = new Set(["/shop", "/potters", "/courses"]);
 
-export function MobileMenu({ signedIn, admin = false }: { signedIn: boolean; admin?: boolean }) {
+export function MobileMenu({ signedIn, admin = false, locked = false }: { signedIn: boolean; admin?: boolean; locked?: boolean }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -51,7 +53,7 @@ export function MobileMenu({ signedIn, admin = false }: { signedIn: boolean; adm
       {open && mounted && createPortal(
         <div id="mobile-menu" className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-paper border-t border-ink/10 px-6 py-8 flex flex-col">
           <nav className="flex flex-col">
-            {LINKS.map((l) => (
+            {LINKS.filter((l) => !locked || !LOCKED_HIDDEN.has(l.href)).map((l) => (
               <Link
                 key={l.href}
                 href={l.href}

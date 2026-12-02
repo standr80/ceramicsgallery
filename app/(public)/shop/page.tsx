@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { getLaunchState } from "@/lib/prelaunch";
 import { getGalleryPieces } from "@/lib/data/potters";
 import { PieceCard } from "@/components/piece/PieceCard";
 
@@ -10,6 +12,7 @@ export const metadata = {
 };
 
 export default async function ShopPage() {
+  if ((await getLaunchState()).locked) redirect("/");
   const pieces = await getGalleryPieces(48);
 
   return (

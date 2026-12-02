@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { canSeePotterContent } from "@/lib/prelaunch";
 import { getPotterBySlug, getPiecesForPotter } from "@/lib/data/potters";
 import { PieceCard } from "@/components/piece/PieceCard";
 import { getPublicImageUrl } from "@/lib/utils/images";
@@ -34,6 +35,7 @@ export default async function PotterPage({ params }: Props) {
     getPiecesForPotter(potterSlug),
   ]);
   if (!potter) notFound();
+  if (!(await canSeePotterContent(potter.id))) redirect("/");
 
   if (!potter.is_published) {
     return (

@@ -5,6 +5,8 @@ import { PieceCard } from "@/components/piece/PieceCard";
 import { Vessel } from "@/components/brand/Vessel";
 import { getPublicImageUrl } from "@/lib/utils/images";
 import { JsonLd, SITE } from "@/components/seo/JsonLd";
+import { getLaunchState } from "@/lib/prelaunch";
+import { ComingSoon } from "@/components/launch/ComingSoon";
 
 export const metadata = {
   title: "Ceramics Gallery | Handmade Pottery, Potters & Pottery Classes in the UK",
@@ -25,6 +27,7 @@ export const dynamic = "force-dynamic";
 const MAKES = ["Stoneware", "Porcelain", "Raku", "Earthenware", "Pit-fired", "Slipware", "Salt-glazed", "Wood-fired", "Tableware", "Vases", "Sculpture"];
 
 export default async function HomePage() {
+  if ((await getLaunchState()).locked) return (<><JsonLd data={siteLd} /><ComingSoon /></>);
   const [pieces, potters] = await Promise.all([getGalleryPieces(8), getAllPotters()]);
   const heroImages = pieces.filter((p) => p.cover_path).slice(0, 3);
 

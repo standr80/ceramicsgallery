@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { SETTINGS_TAG } from "@/lib/prelaunch";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/is-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -24,6 +25,14 @@ export async function setPotterPublished(potterId: string, published: boolean) {
 export async function setPotterDemo(potterId: string, demo: boolean) {
   const admin = await requireAdmin();
   await admin.from("potters").update({ is_demo: demo }).eq("id", potterId);
+  revalidatePath("/", "layout");
+}
+
+/** Pre-launch switch: on shows the coming-soon page and turns off online sales. */
+export async function setPrelaunch(on: boolean) {
+  const admin = await requireAdmin();
+  await admin.from("site_settings").update({ prelaunch: on, updated_at: new Date().toISOString() }).eq("id", 1);
+  revalidateTag(SETTINGS_TAG);
   revalidatePath("/", "layout");
 }
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { canSeePotterContent } from "@/lib/prelaunch";
 import { getPublishedCourse } from "@/lib/data/courses";
 import { RequestForm } from "@/components/course/RequestForm";
 import { DemoNotice } from "@/components/potter/DemoNotice";
@@ -32,6 +33,7 @@ export default async function CoursePage({ params }: Props) {
   const { courseId } = await params;
   const course = await getPublishedCourse(courseId);
   if (!course) notFound();
+  if (!(await canSeePotterContent(course.potter_id))) redirect("/");
   if (courseId !== course.slug) permanentRedirect(`/courses/${course.slug}`);
   const p = course.potter;
   const studio = p.studio_name ?? p.display_name;

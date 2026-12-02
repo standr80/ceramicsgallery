@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getLaunchState } from "@/lib/prelaunch";
 import Image from "next/image";
 import { getAllPotters, getGalleryPieces } from "@/lib/data/potters";
 import { getPublicImageUrl } from "@/lib/utils/images";
@@ -13,6 +15,7 @@ export const metadata = {
 };
 
 export default async function PottersPage() {
+  if ((await getLaunchState()).locked) redirect("/");
   const [potters, pieces] = await Promise.all([getAllPotters(), getGalleryPieces(500)]);
 
   const byPotter = new Map<string, { covers: string[]; count: number }>();

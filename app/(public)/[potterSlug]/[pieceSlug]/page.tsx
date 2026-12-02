@@ -1,6 +1,7 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { canSeePotterContent, getLaunchState } from "@/lib/prelaunch";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicImageUrl } from "@/lib/data/pieces";
@@ -90,6 +91,8 @@ export default async function PiecePage({ params, searchParams }: Props) {
   const data = await getPiece(potterSlug, pieceSlug);
   if (!data) notFound();
   const { piece, potter, photos } = data;
+  if (!(await canSeePotterContent(potter.id))) redirect("/");
+  const { prelaunch } = await getLaunchState();
   if (pieceSlug !== piece.slug) permanentRedirect(`/${potter.slug}/${piece.slug}`);
   const imageUrls = photos.map((p) => p.url);
   const full = piece.status === "live" ? await getBuyablePiece(piece.id) : null;
@@ -177,6 +180,10 @@ export default async function PiecePage({ params, searchParams }: Props) {
             ) : piece.status === "reserved" ? (
               <div className="card p-4 text-center text-stone-600">
                 Someone is buying this piece right now. If they don&apos;t complete, it will be available again within half an hour.
+              </div>
+            ) : prelaunch && piece.status === "live" ? (
+              <div className="card p-4 text-center text-stone-600">
+                Online sales open when the gallery launches.
               </div>
             ) : buyable ? (
               <div className="flex flex-col gap-3">
