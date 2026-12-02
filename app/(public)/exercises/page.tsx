@@ -14,6 +14,12 @@ const VIDEOS = [
     channel: "Happy Pot Mama",
     channelUrl: "https://www.youtube.com/@HappyPotMama",
   },
+  {
+    id: "CJdAoDpi3D8",
+    title: "Pottery and wrist strengthening",
+    channel: "Ceramics by Addie",
+    channelUrl: "https://www.youtube.com/@ceramicsbyaddie6770",
+  },
 ];
 
 export default function ExercisesPage() {
