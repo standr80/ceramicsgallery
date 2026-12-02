@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/courses", label: "Courses" },
   { href: "/news", label: "News" },
   { href: "/merch", label: "Merch" },
+  { href: "/exercises", label: "Exercises" },
 ];
 
 export function MobileMenu({ signedIn, admin = false }: { signedIn: boolean; admin?: boolean }) {

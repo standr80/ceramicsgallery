@@ -19,6 +19,7 @@ export async function Header() {
           <Link href="/courses" className="text-ink/70 hover:text-terracotta transition-colors hidden md:block">Courses</Link>
           <Link href="/news" className="text-ink/70 hover:text-terracotta transition-colors hidden md:block">News</Link>
           <Link href="/merch" className="text-ink/70 hover:text-terracotta transition-colors hidden md:block">Merch</Link>
+          <Link href="/exercises" className="text-ink/70 hover:text-terracotta transition-colors hidden lg:block">Exercises</Link>
           {potter ? (
             <>
               <Link href="/dashboard/studio" className="text-ink/70 hover:text-terracotta transition-colors hidden md:block">Studio</Link>
