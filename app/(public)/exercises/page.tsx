@@ -20,6 +20,12 @@ const VIDEOS = [
     channel: "Ceramics by Addie",
     channelUrl: "https://www.youtube.com/@ceramicsbyaddie6770",
   },
+  {
+    id: "AkaBnbWT0C4",
+    title: "Neck exercises for potters",
+    channel: "Happy Pot Mama",
+    channelUrl: "https://www.youtube.com/@HappyPotMama",
+  },
 ];
 
 export default function ExercisesPage() {
