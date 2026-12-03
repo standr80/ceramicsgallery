@@ -17,4 +17,8 @@ Things to do for Ceramics Gallery that aren't code. Tick them off as they're don
     - [ ] Check business insurance covers exercise advice
     - [ ] Give it to 5 studios first and see if students scan it
 
+## Ideas (not decided yet)
+
+- [ ] **Clay and glaze theory e-learning courses**
+
 ## Done
