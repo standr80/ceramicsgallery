@@ -6,7 +6,7 @@ import { TECH_SERVICES, type TechService } from "@/lib/tech-services";
 
 function Submit() {
   const { pending } = useFormStatus();
-  return <button className="btn-primary py-3.5 text-base disabled:opacity-50" disabled={pending}>{pending ? "Sending…" : "Send enquiry"}</button>;
+  return <button className="btn-primary py-3.5 text-base disabled:opacity-50" disabled={pending}>{pending ? "Sending…" : "Book a Call"}</button>;
 }
 
 export function TechEnquiryForm({ service }: { service?: TechService }) {
@@ -15,7 +15,7 @@ export function TechEnquiryForm({ service }: { service?: TechService }) {
     return (
       <div role="status" className="card p-7">
         <p className="font-display text-3xl text-ink">Thanks, we&apos;ve got it.</p>
-        <p className="text-ink/70 mt-2">We&apos;ll reply by email.</p>
+        <p className="text-ink/70 mt-2">We&apos;ll be in touch to arrange your call.</p>
       </div>
     );
   }
@@ -41,11 +41,15 @@ export function TechEnquiryForm({ service }: { service?: TechService }) {
         </div>
       </div>
       <div>
+        <label htmlFor="tech-phone" className={label}>Your phone number</label>
+        <input id="tech-phone" name="phone" type="tel" required maxLength={40} autoComplete="tel" className="input-field" />
+      </div>
+      <div>
         <label htmlFor="tech-site" className={label}>Your current website, if you have one</label>
         <input id="tech-site" name="current_site" maxLength={300} autoComplete="url" className="input-field" />
       </div>
       <div>
-        <label htmlFor="tech-message" className={label}>Anything we should know? (optional)</label>
+        <label htmlFor="tech-message" className={label}>Good times to call, or anything we should know (optional)</label>
         <textarea id="tech-message" name="message" rows={4} maxLength={4000} className="input-field resize-y" />
       </div>
       <input name="fax" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

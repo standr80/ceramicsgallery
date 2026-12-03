@@ -120,7 +120,7 @@ export default async function AdminPage() {
               <li key={t.id} className="p-4 text-sm break-words">
                 <p>
                   <strong>{TECH_SERVICES[t.service as TechService]}</strong> · {t.name} ·{" "}
-                  <a href={`mailto:${t.email}`} className="text-clay-700 hover:underline">{t.email}</a> · {fmtDate(t.created_at)}
+                  <a href={`mailto:${t.email}`} className="text-clay-700 hover:underline">{t.email}</a> · {t.phone && <>{t.phone} · </>}{fmtDate(t.created_at)}
                 </p>
                 {t.current_site && <p className="text-stone-600 mt-1">Website: {t.current_site}</p>}
                 {t.message && <p className="text-stone-600 mt-1 whitespace-pre-wrap">{t.message}</p>}

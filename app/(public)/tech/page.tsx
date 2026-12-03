@@ -8,28 +8,34 @@ export const metadata = {
   alternates: { canonical: "/tech" },
 };
 
-type Offer = { key: TechService; name: string; status: string; pitch: string; features: string[]; cta: string };
+type Offer = { key: TechService; name: string; pitch: string; more?: React.ReactNode; features: string[] };
 
 const OFFERS: Offer[] = [
   {
     key: "website",
     name: "Websites",
-    status: "Available now",
-    pitch: "A simple, good-looking website for your pottery, craft or art. We build it, host it and write it so people can find you.",
+    pitch: "A simple, good-looking website for your pottery, craft or art. We build it and host it and offer full support and edits.",
+    more: (
+      <>
+        Check out the demo at{" "}
+        <a href="https://potterycourtyard.co.uk" target="_blank" rel="noopener noreferrer" className="text-terracotta-dark underline underline-offset-2">PotteryCourtyard.co.uk</a>.
+        This site would cost £500 to build and is hosted for £35 per month, which includes support. The owner would be able to manage and
+        sell course bookings, earn a commission on the optional merch store and automatically display their products in the main
+        ceramicsgallery.co.uk database if they so choose.
+      </>
+    ),
     features: [
       "A gallery that puts your work first",
       "Text written for search engines, in the words your buyers and students use",
       "An online shop, if you want one",
       "Your courses and workshops",
       "Works well on phones",
-      "Hosting included",
+      "Hosting and support for one monthly price",
     ],
-    cta: "Ask for a quote",
   },
   {
     key: "booking",
     name: "Course Booking Engine",
-    status: "Register your interest",
     pitch: "Take course bookings and payments on your own website. We're planning it now, and will build it with our first customers.",
     features: [
       "Designed to add to the website you already have, including WordPress",
@@ -39,12 +45,10 @@ const OFFERS: Offer[] = [
       "Add a course once: it shows on your site and on Ceramics Gallery",
       "Your Ceramics Gallery listing sends students to your own booking page",
     ],
-    cta: "Register your interest",
   },
   {
     key: "merch",
     name: "Merch Store",
-    status: "Register your interest",
     pitch: "Sell our printed pottery merch, such as aprons, from your own website and earn commission on every sale.",
     features: [
       "A small shop that sits on your existing website",
@@ -53,7 +57,6 @@ const OFFERS: Offer[] = [
       "You earn commission on what you sell",
       "From the team behind MerchyCart",
     ],
-    cta: "Register your interest",
   },
 ];
 
@@ -78,11 +81,11 @@ export default async function TechPage({ searchParams }: Props) {
         {OFFERS.map((o) => (
           <section key={o.key} aria-labelledby={`offer-${o.key}`} className="border-t border-ink/15 py-12 grid lg:grid-cols-2 gap-8 lg:gap-16">
             <div>
-              <p className="text-sm font-medium text-terracotta-dark">{o.status}</p>
-              <h2 id={`offer-${o.key}`} className="font-display text-4xl sm:text-5xl text-ink leading-tight mt-1">{o.name}</h2>
+              <h2 id={`offer-${o.key}`} className="font-display text-4xl sm:text-5xl text-ink leading-tight">{o.name}</h2>
               <p className="text-ink/70 mt-4 text-lg leading-relaxed">{o.pitch}</p>
+              {o.more && <p className="text-ink/70 mt-4 text-lg leading-relaxed">{o.more}</p>}
               <Link href={`/tech?service=${o.key}#enquire`} className="btn-primary mt-6 inline-flex">
-                {o.cta}<span className="sr-only">: {o.name}</span>
+                Book a Call<span className="sr-only">: {o.name}</span>
               </Link>
             </div>
             <ul className="flex flex-col divide-y divide-ink/10 text-ink/80">

@@ -11,16 +11,18 @@ export async function sendTechEnquiry(_prev: { ok?: boolean; error?: string } | 
   const service = fd.get("service");
   const name = text("name", 120);
   const email = text("email", 254);
+  const phone = text("phone", 40);
   const currentSite = text("current_site", 300);
   const message = text("message", 4000);
 
   if (!isTechService(service)) return { error: "Please choose what you're interested in." };
   if (!name) return { error: "Please enter your name." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Please enter a valid email address." };
+  if (phone.replace(/\D/g, "").length < 7) return { error: "Please enter a phone number we can call you on." };
 
   const { error } = await createAdminClient()
     .from("tech_enquiries")
-    .insert({ service, name, email, current_site: currentSite || null, message: message || null });
+    .insert({ service, name, email, phone, current_site: currentSite || null, message: message || null });
   if (error) {
     console.error("[tech] could not save enquiry", error);
     return { error: "Something went wrong. Please try again." };
@@ -33,8 +35,8 @@ export async function sendTechEnquiry(_prev: { ok?: boolean; error?: string } | 
       replyTo: email,
       subject: `Tech enquiry: ${TECH_SERVICES[service]} (${name})`,
       html: emailLayout(`
-        <p><strong>${escapeHtml(name)}</strong> is interested in: <strong>${escapeHtml(TECH_SERVICES[service])}</strong></p>
-        <p>Email: ${escapeHtml(email)}${currentSite ? `<br>Current website: ${escapeHtml(currentSite)}` : ""}</p>
+        <p><strong>${escapeHtml(name)}</strong> would like a call about: <strong>${escapeHtml(TECH_SERVICES[service])}</strong></p>
+        <p>Phone: ${escapeHtml(phone)}<br>Email: ${escapeHtml(email)}${currentSite ? `<br>Current website: ${escapeHtml(currentSite)}` : ""}</p>
         ${message ? `<p style="white-space:pre-wrap">${escapeHtml(message)}</p>` : ""}
         <p>Reply to this email to answer them, or see all enquiries at <a href="${siteUrl()}/admin">the admin page</a>.</p>`),
     });

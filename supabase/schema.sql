@@ -751,3 +751,6 @@ create table if not exists tech_enquiries (
   created_at timestamptz not null default now()
 );
 alter table tech_enquiries enable row level security;
+
+-- "Book a Call" needs a number to call.
+alter table tech_enquiries add column if not exists phone text;
