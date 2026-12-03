@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { setPrelaunch, setPotterPublished, setPieceStatus, deleteOrphanAccount } from "@/app/actions/admin";
+import { TECH_SERVICES, type TechService } from "@/lib/tech-services";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 
 type Potter = {
@@ -45,9 +46,10 @@ export default async function AdminPage() {
   const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase());
   const orphans = users.filter((u) => !potterUserIds.has(u.id));
 
-  const [{ data: site }, { data: launchList }] = await Promise.all([
+  const [{ data: site }, { data: launchList }, { data: techEnquiries }] = await Promise.all([
     admin.from("site_settings").select("prelaunch, preview_code").eq("id", 1).maybeSingle(),
     admin.from("launch_signups").select("email, created_at").order("created_at", { ascending: false }),
+    admin.from("tech_enquiries").select("*").order("created_at", { ascending: false }).limit(50),
   ]);
   const prelaunch = !!site?.prelaunch;
   const previewUrl = `https://www.ceramicsgallery.co.uk/?preview=${site?.preview_code ?? ""}`;
@@ -106,6 +108,26 @@ export default async function AdminPage() {
             <p className="text-2xl font-semibold text-stone-900 mt-1 tabular-nums">{s.value}</p>
           </div>
         ))}
+      </section>
+
+      <section>
+        <h2 className="font-display text-xl font-semibold mb-3">Tech enquiries</h2>
+        {!techEnquiries?.length ? (
+          <p className="text-sm text-stone-600">None yet. They come from the Potter&apos;s Tech page.</p>
+        ) : (
+          <ul className="card divide-y">
+            {techEnquiries.map((t) => (
+              <li key={t.id} className="p-4 text-sm break-words">
+                <p>
+                  <strong>{TECH_SERVICES[t.service as TechService]}</strong> · {t.name} ·{" "}
+                  <a href={`mailto:${t.email}`} className="text-clay-700 hover:underline">{t.email}</a> · {fmtDate(t.created_at)}
+                </p>
+                {t.current_site && <p className="text-stone-600 mt-1">Website: {t.current_site}</p>}
+                {t.message && <p className="text-stone-600 mt-1 whitespace-pre-wrap">{t.message}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section>
