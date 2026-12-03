@@ -8,22 +8,14 @@ export const metadata = {
   alternates: { canonical: "/tech" },
 };
 
-type Offer = { key: TechService; name: string; pitch: string; more?: React.ReactNode; features: string[] };
+type Offer = { key: TechService; name: string; pitch: string; more?: string; features: string[] };
 
 const OFFERS: Offer[] = [
   {
     key: "website",
     name: "Websites",
     pitch: "A simple, good-looking website for your pottery, craft or art. We build it and host it and offer full support and edits.",
-    more: (
-      <>
-        Check out the demo at{" "}
-        <a href="https://potterycourtyard.co.uk" target="_blank" rel="noopener noreferrer" className="text-terracotta-dark underline underline-offset-2">PotteryCourtyard.co.uk</a>.
-        This site would cost £500 to build and is hosted for £35 per month, which includes support. The owner would be able to manage and
-        sell course bookings, earn a commission on the optional merch store and automatically display their products in the main
-        ceramicsgallery.co.uk database if they so choose.
-      </>
-    ),
+    more: "A typical site costs £500 to build and is hosted for £35 per month, which includes support. You can manage and sell course bookings, earn a commission on the optional merch store and automatically display your products in the main ceramicsgallery.co.uk database if you choose.",
     features: [
       "A gallery that puts your work first",
       "Text written for search engines, in the words your buyers and students use",
@@ -36,7 +28,7 @@ const OFFERS: Offer[] = [
   {
     key: "booking",
     name: "Course Booking Engine",
-    pitch: "Take course bookings and payments on your own website. We're planning it now, and will build it with our first customers.",
+    pitch: "Take course bookings and payments on your own website. We set it up for your studio, and agree your start date on the call.",
     features: [
       "Designed to add to the website you already have, including WordPress",
       "Students book and pay without leaving your site",
