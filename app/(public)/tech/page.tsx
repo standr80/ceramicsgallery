@@ -28,7 +28,8 @@ const OFFERS: Offer[] = [
   {
     key: "booking",
     name: "Course Booking Engine",
-    pitch: "Take course bookings and payments on your own website. We set it up for your studio, and agree your start date on the call.",
+    pitch: "Embed our fully-featured Course Booking Engine on your own website!",
+    more: "Take course bookings and (optional) payments on your own website.  Add and edit courses & workshops whenever you need.  Enable multi-day / session courses, gift vouchers, and more.",
     features: [
       "Designed to add to the website you already have, including WordPress",
       "Students book and pay without leaving your site",
